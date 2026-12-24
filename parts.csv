@@ -1,0 +1,33 @@
+part,quantity,note
+"Seeed Studio XIAO RP2040 microcontroller, 21 x 17.8 mm",1,
+"Savox SW-0250MG+ waterproof (IP67) servo, 29.5 x 14 x 32.5 mm",3,With their round horns and center screws
+"4.8 V NiMH pack, 4 x AAA in a 2 x 2 block, about 800 mAh",1,With a 3 A fuse in its lead
+"50 mL screw-cap centrifuge tube, polypropylene, 30 x 115 mm",1,Keeps the electronics dry
+"PG7 nylon cable gland, IP68, for 3 to 6.5 mm round cable",1,With rubber washer and lock nut
+"ISO 7380 M3 x 8 screw, A2 stainless",12,Servo brackets
+"ISO 7380 M3 x 12 screw, A2 stainless",5,Nose and pivot pins
+"ISO 7380 M3 x 16 screw, A2 stainless",2,Side fins
+M3 x 20 nylon pan-head screw and nut,2,Tail fin
+"ISO 4017 M8 x 100 hex bolt, A2 stainless",2,Ballast
+"ISO 4032 M8 hex nut, A2 stainless",14,Fine balance
+"ISO 4026 M10 x 12 set screw, A2 stainless",4,Belly weights
+M2 × 8 stainless self-tapping screws,12,Servo lugs and horns. Buy a few spare of every screw.
+"M2 stainless washers, 6 mm wide",6,"The servo's lug holes are open slots 4.4 mm wide, so the small screw heads need washers."
+"Round 5-core cable, 5 × 0.25 mm², 5 to 6 mm thick",,"0.5 m. It must be round and smooth, so the gland can grip and seal it."
+"Silicone wire, 24 AWG, in red, black and yellow",,0.5 m of each
+"Two-part epoxy, 24-hour, waterproof",1,
+"XPS foam board, 30 mm thick",1,"About 250 × 150 mm, for the front and low blocks. It must be the smooth closed-cell kind, not bead foam."
+"Closed-cell EVA foam sheet, 4 mm thick",1,"About 300 × 300 mm, for the liners and tail pads. Glue layers together for the pads. Spare pieces are for balancing."
+"Waterproof contact glue, safe on XPS foam",1,
+Clear acrylic spray,1,Two coats on the bare prints slow down water soaking in.
+"Adhesive-lined heat-shrink tube, 3 mm and 5 mm",12,"About ten pieces 25 mm long, and one 20 mm piece of 9 mm tube for the cable's end. The glue lining is meant to keep water out of the joints."
+Plug and socket pair to match the battery pack,1,The socket half gets wired to the board.
+3 A inline fuse,1,Only if the pack's lead has none
+1N5817 Schottky diode,1,
+1000 µF 10 V capacitor,1,No fatter than 10 mm
+NiMH charger for 4.8 V packs,1,With a plug that fits the pack
+Silicone grease,1,
+"Silica gel packet, 1 g",2,
+USB-C data cable,1,
+PETG filament,about 351 g,"Orange, pearl white and a little black"
+TPU 95A filament,about 8 g,Tail fin
