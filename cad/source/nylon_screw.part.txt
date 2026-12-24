@@ -1,0 +1,14 @@
+partdown 2
+part "Nylon screw" {
+  bought
+  designation "M3 x 20 nylon pan-head screw"
+  material "Nylon" (density: 0.00114 g/mm3)
+  color "#e8e6df"
+  sketch head_plan on xy { o = circle(d: 5.6) }
+  head = extrude(head_plan, 2.2)
+  sketch shank_plan on xy(0.2) { o = circle(d: 3) }
+  shank = extrude(shank_plan, 20.2, down: true)
+  sketch slot_plan on xy(3) { o = rect(7, 0.8) }
+  drive_slot = cut(slot_plan, depth: 1.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

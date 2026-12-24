@@ -1,0 +1,12 @@
+partdown 2
+part "Middle foam block" {
+  material "Closed-cell EVA foam" (density: 0.00009 g/mm3)
+  color "#8fc7d8"
+  made by cut as "Cut with a knife"
+  // rough: rests against the inner wall, clear of the servo as it swings.
+  sketch section on xz(-24.2) { o = polygon([[-13, -11.5], [13, -11.5], [13, 27], [-13, 27]]) }
+  block = extrude(section, 6.2)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The mirrored block hangs on this one.
+  frame hub_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

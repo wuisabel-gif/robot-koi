@@ -1,0 +1,12 @@
+partdown 2
+part "Belly weight" {
+  bought
+  designation "ISO 4026 M10 x 12 set screw, A2 stainless"
+  color "#a9b0b7"
+  mass 5 g
+  sketch plan on xy { o = circle(d: 10) }
+  body = extrude(plan, 12, down: true)
+  sketch hex on xy(-6) { o = ngon(6, across: 5) }
+  drive = cut(hex, depth: 7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

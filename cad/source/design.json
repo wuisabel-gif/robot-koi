@@ -1,0 +1,5 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-23T12:00:00Z"},"title":"Swimming robot koi","units":"metric","couldInjure":true,"risks":[],"suggest":[
+ {"title":"Try it","about":"Watch the koi swim around a pond"},
+ {"title":"Build it","about":"Print it, buy the servos, wire it up"},
+ {"title":"Simulate buoyancy","about":"Estimate foam and ballast to trim it"},
+ {"title":"Test bracket","about":"Does it hold a stalled servo?"}]}

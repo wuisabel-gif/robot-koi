@@ -1,0 +1,70 @@
+partdown 2
+part "Front body" {
+  material "PETG"
+  color "#f1ece0"
+  made by print(walls: 3, infill: 10)
+  param dorsal_t: length = 2.7 in 1..4 "Dorsal fin slot"
+  // Flared rings overlap like scales.
+  sketch r0 on xz(130.000) { o = ellipse(72.200, 78.200) }
+  sketch r1 on xz(111.650) { o = ellipse(82.193, 88.650) }
+  ring_1 = loft([r0, r1])
+  sketch e1 on xz(109.450) { o = ellipse(78.593, 85.050) }
+  ring_1_edge = loft([r1, e1])
+  sketch r2 on xz(91.100) { o = ellipse(88.587, 95.500) }
+  ring_2 = loft([e1, r2])
+  sketch e2 on xz(88.900) { o = ellipse(84.987, 91.900) }
+  ring_2_edge = loft([r2, e2])
+  sketch r3 on xz(70.550) { o = ellipse(86.571, 94.263) }
+  ring_3 = loft([e2, r3])
+  sketch e3 on xz(68.350) { o = ellipse(82.971, 90.663) }
+  ring_3_edge = loft([r3, e3])
+  sketch r4 on xz(50.000) { o = ellipse(82.585, 91.131) }
+  ring_4 = loft([e3, r4])
+  sketch e4 on xz(47.800) { o = ellipse(78.985, 87.531) }
+  ring_4_edge = loft([r4, e4])
+  sketch r5 on xz(27.250) { o = ellipse(77.200, 86.600) }
+  ring_5 = loft([e4, r5])
+  // The nose cap slides over this collar.
+  sketch collar_plan on xz(129) { o = ellipse(69, 75) }
+  collar = extrude(collar_plan, 9)
+  // Flat pads for the side fins.
+  sketch pad_plan on yz(-41.5) { o = circle(d: 16, center: [-112, 0]) }
+  pads = extrude(pad_plan, 83)
+  // Four ribs hold the electronics tube and leave room for foam and ballast.
+  use core = part("body_core.part")
+  hollow = cut(import: core)
+  // Two posts hold the ballast bolts low in the belly.
+  sketch post_plan on xz(47) { o = repeat(circle(d: 12), at: [[-10.5, -24.6], [10.5, -24.6]]) }
+  posts = extrude(post_plan, 20)
+  post_holes = hole(posts.front, at: [[-10.5, -24.6], [10.5, -24.6]], thread: "M8", depth: 18)
+  sketch h0 on xz(45) { o = ellipse(74.4, 83) }
+  sketch h1 on xz(33.2) { o = ellipse(72, 81.2) }
+  hollow_back = cut(loft: [h0, h1])
+  // Room for tail piece 1 to swing.
+  sketch next_section on xz(15) { half = ellipse(78.2, 88.2) & rect(47, 110, center: [23.5, 0]) }
+  next_room = cut(next_section, axis: y)
+  // The wall that carries the first servo, whole again after that cut.
+  sketch wall_plan on xz(45) { o = ellipse(77, 85) }
+  servo_wall = extrude(wall_plan, 4)
+  sketch bulk on xz(55) {
+    screws = repeat(circle(d: 3.4), at: [[-11, -12], [11, -12], [-11, 0], [11, 0]])
+    window = rect(26, 11, center: [0, 15.8], corner: 3)
+    lead = rect(10, 7, center: [0, -16], corner: 2)
+  }
+  bulkhead_holes = cut(bulk, depth: 12)
+  sketch side_screws on yz(41.5) { o = circle(d: 2.7, center: [-112, 0]) }
+  fin_screw_right = cut(side_screws, depth: 16)
+  fin_screw_left = mirror(fin_screw_right, across: yz)
+  sketch nose_screws on yz(40) { o = circle(d: 2.7, center: [-134, 0]) }
+  nose_screw_right = cut(nose_screws, depth: 18)
+  nose_screw_left = mirror(nose_screw_right, across: yz)
+  // Slot for the dorsal fin.
+  sketch dorsal_plan on yz { o = rect(46.6, 20, center: [-75, 44]) }
+  dorsal_slot = cut(dorsal_plan, depth: dorsal_t, both: true)
+  // Air gets out at the top, water in at the bottom.
+  sketch vent_plan on xy { o = repeat(circle(d: 4), at: [[-9, -86], [9, -86]]) }
+  vents = cut(vent_plan)
+  frame pivot = place(origin: [0, -15, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -27.25, 0], z: [0, 1, 0])
+  frame origin_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

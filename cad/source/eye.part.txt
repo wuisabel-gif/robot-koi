@@ -1,0 +1,12 @@
+partdown 2
+part "Eye" {
+  material "PETG"
+  color "#17181a"
+  made by print(walls: 3, infill: 100)
+  sketch dome_half on xz { half = path([0, 0], line([6, 0]), line([6, 0.8]), arc([0, 4.2], radius: 6.4, way: ccw)) }
+  dome = revolve(dome_half, axis: y)
+  sketch peg_plan on xy { o = circle(d: 4) }
+  peg = extrude(peg_plan, 6, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(peg.end, at: [0, 0])
+}

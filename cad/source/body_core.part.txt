@@ -1,0 +1,14 @@
+partdown 2
+part "Hollow of the front body" {
+  material "PETG"
+  param tube_d: length = 31.6 in 28..36 "Bore for the electronics tube"
+  sketch c0 on xz(139) { o = ellipse(65, 71) }
+  sketch c1 on xz(85) { o = ellipse(82.6, 89.6) }
+  sketch c2 on xz(49) { o = ellipse(75.4, 83.8) }
+  front = loft([c0, c1])
+  back = loft([c1, c2])
+  sketch cross on xz(49) { o = rect(100, 4) + rect(4, 100) + rect(7, 30, center: [0, 45]) }
+  ribs = cut(cross)
+  sketch bore_plan on xz(49) { o = circle(d: tube_d) }
+  bore = extrude(bore_plan, 90)
+}

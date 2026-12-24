@@ -1,0 +1,18 @@
+partdown 2
+part "Pivot pin" {
+  material "PETG"
+  color "#c9ced3"
+  made by print(walls: 4, infill: 100)
+  param pin_d: length = 8 in 7.6..8.3 "Pin diameter"
+  sketch head_plan on xy(-31.9) { o = circle(d: 12.4) }
+  head = extrude(head_plan, 2.4)
+  sketch pin_plan on xy(-30.5) { o = circle(d: pin_d) }
+  pin = extrude(pin_plan, 7)
+  sketch bore_plan on xy { o = circle(d: 3.4) }
+  bore = cut(bore_plan)
+  sketch sink_plan on xy(-30.4) { o = circle(d: 6.2) }
+  screw_sink = cut(sink_plan, depth: 5)
+  frame screw_seat = place(origin: [0, 0, -30.4], z: [0, 0, -1])
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(head.bottom, at: [0, 0])
+}

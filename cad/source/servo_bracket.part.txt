@@ -1,0 +1,35 @@
+partdown 2
+part "Servo bracket" {
+  material "PETG"
+  color "#c9ced3"
+  made by print(walls: 4, infill: 25)
+  // From the maker's drawing of the Savox SW-0250MG+. Another servo needs its own figures here.
+  param lug_z: length = 23.85 in 20..26 "Servo base to underside of its lugs"
+  param body_front: length = 20.5 in 18..24 "Shaft to the long end of the servo"
+  param body_back: length = 9 in 6..11 "Shaft to the short end of the servo"
+  param screw_span: length = 35.3 in 32..39 "Between the lug screws"
+  param width: length = 14.6 in 13..16 "Bracket width"
+  let base_z = -13.5
+  let top = base_z + lug_z - 0.2
+  let mid = (body_back - body_front) / 2
+  // The tail end slopes up, to swing clear and print without supports.
+  sketch side_plan on yz { o = polygon([[-30, -23.5], [8.5, -23.5], [15.2, -16.8], [15.2, top], [body_back + 0.3, top], [body_back + 0.3, base_z], [-body_front - 0.4, base_z], [-body_front - 0.4, top], [-30, top]]) }
+  base = extrude(side_plan, width, both: true)
+  // Bolts to the bulkhead of the piece ahead.
+  sketch flange_plan on xz(30) { o = rect(27, top + 23.5, center: [0, (top - 23.5) / 2], corner: 4) }
+  flange = extrude(flange_plan, 5, down: true)
+  bolt_holes = hole(flange.front, at: [[-11, -12], [11, -12], [-11, 0], [11, 0]], d: 2.7, depth: 5)
+  // Beveled lower edges clear the next piece as it swings.
+  sketch bevel on xz(24.9) { o = polygon([[4.3, -23.6], [7.4, -23.6], [7.4, -20.5]]) + polygon([[-4.3, -23.6], [-7.4, -20.5], [-7.4, -23.6]]) }
+  bevels = cut(bevel, depth: 45)
+  // The servo's lead runs forward under it.
+  sketch lead_plan on xz(31) { o = rect(9, 4.1, center: [0, base_z - 1.95]) }
+  lead_channel = cut(lead_plan, depth: 38)
+  sketch lug_plan on xy(top) { o = repeat(circle(d: 1.7), at: [[0, mid - screw_span / 2], [0, mid + screw_span / 2]]) }
+  lug_holes = cut(lug_plan, depth: 12)
+  sketch pin_plan on xy(-17.5) { o = circle(d: 2.7) }
+  pin_hole = cut(pin_plan, depth: 10)
+  frame bolts = axis(bolt_holes, at: flange.front)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

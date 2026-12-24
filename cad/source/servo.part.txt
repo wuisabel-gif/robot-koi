@@ -1,0 +1,19 @@
+partdown 2
+part "Waterproof servo" {
+  bought
+  designation "Savox SW-0250MG+ waterproof (IP67) servo, 29.5 x 14 x 32.5 mm"
+  color "#2f6fd0"
+  mass 28 g
+  // Sizes from the maker's drawing.
+  sketch case_plan on xy(-13.5) { o = rect(14, 29.5, center: [0, -5.75], corner: 1) }
+  case = extrude(case_plan, 29.8)
+  sketch gear_plan on xy(16) { o = circle(d: 12.5) }
+  gear_top = extrude(gear_plan, 3)
+  sketch lugs_plan on xy(10.35) { o = rect(14, 40, center: [0, -5.75], corner: 1) - slot(from: [0, -23.4], to: [0, -30], width: 4.4) - slot(from: [0, 11.9], to: [0, 20], width: 4.4) }
+  lugs = extrude(lugs_plan, 2.1)
+  sketch shaft_plan on xy(18.5) { o = circle(d: 5.8) }
+  shaft = extrude(shaft_plan, 4.95)
+  sketch lead_plan on xy(-13) { o = rect(6, 6, center: [0, 2], corner: 1.5) }
+  lead_exit = extrude(lead_plan, 3.8, down: true)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

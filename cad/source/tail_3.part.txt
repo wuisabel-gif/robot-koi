@@ -1,0 +1,58 @@
+partdown 2
+part "Tail piece 3" {
+  material "PETG"
+  color "#ef6a1f"
+  made by print(walls: 3, infill: 10)
+  param a: length = 23 in 22..30 "Half width at its joint"
+  param b: length = 33 in 32..40 "Half height at its joint"
+  param lip: length = 15 in 13..17 "Where the front dome is cut open"
+  param horn_r: length = 7 in 4..9 "Servo horn screws from the center"
+  param fin_t: length = 2.4 in 1..4 "Tail fin slot"
+  sketch dome_half on xz { half = ellipse(2 * a, 2 * b) & rect(a + 5, 2 * b + 10, center: [(a + 5) / 2, 0]) }
+  dome = revolve(dome_half, axis: y)
+  // Flared rings overlap like scales.
+  sketch r0 on xz(-0.000) { o = ellipse(46.000, 66.000) }
+  sketch r1 on xz(-11.800) { o = ellipse(36.800, 57.133) }
+  ring_1 = loft([r0, r1])
+  sketch e1 on xz(-14.000) { o = ellipse(33.200, 53.533) }
+  ring_1_edge = loft([r1, e1])
+  sketch r2 on xz(-25.800) { o = ellipse(25.800, 46.467) }
+  ring_2 = loft([e1, r2])
+  sketch e2 on xz(-28.000) { o = ellipse(22.200, 42.867) }
+  ring_2_edge = loft([r2, e2])
+  sketch r3 on xz(-42.000) { o = ellipse(13.400, 34.400) }
+  ring_3 = loft([e2, r3])
+  use core = part("tail_core.part", a: a, b: b, back: 20, back_a: 11.5, back_b: 21.5)
+  hollow = cut(import: core)
+  open_front = cut(above: xz(lip))
+  sketch slot_plan on xz(lip + 1) { o = rect(29, 50) }
+  slot_front = cut(slot_plan, depth: lip + 1 - 8.2)
+  // Way in from the top for the servo horn's screws.
+  sketch horn_center on xy(60) { o = circle(d: 8) }
+  horn_center_hole = cut(horn_center, depth: 40)
+  sketch horn_screw on xy(60) { o = repeat(circle(d: 2.4), at: [[-horn_r, 0], [horn_r, 0]]) }
+  horn_screw_holes = cut(horn_screw, depth: 40)
+  sketch horn_head on xy(60) { o = repeat(circle(d: 4.8), at: [[-horn_r, 0], [horn_r, 0]]) }
+  horn_head_holes = cut(horn_head, depth: 32)
+  // The lower pivot pin turns in this hole.
+  sketch pin_plan on xy(-23.5) { o = circle(d: 8.4) }
+  pin_hole = cut(pin_plan, depth: 40)
+  sketch pin_head on xy(-29.3) { o = circle(d: 13) }
+  pin_head_hole = cut(pin_head, depth: 40)
+  // The tail fin's root slides in here, held by two cross screws.
+  sketch fin_plan on yz { o = rect(20, 27, center: [36, 0]) }
+  fin_slot = cut(fin_plan, depth: fin_t, both: true)
+  sketch cross_plan on yz { o = repeat(circle(d: 3.3), at: [[34, -8], [34, 8]]) }
+  cross_holes = cut(cross_plan)
+  // Flats for the screw heads and lock nuts.
+  sketch flat_right on yz(20) { o = repeat(circle(d: 7.4), at: [[34, -8], [34, 8]]) }
+  flats_right = cut(flat_right, depth: 13)
+  flats_left = mirror(flats_right, across: yz)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 42, 0], z: [0, 1, 0])
+  frame head_1 = place(origin: [7, 34, 8], z: [1, 0, 0])
+  frame head_2 = place(origin: [7, 34, -8], z: [1, 0, 0])
+  frame nut_1 = place(origin: [-7, 34, 8], z: [-1, 0, 0])
+  frame nut_2 = place(origin: [-7, 34, -8], z: [-1, 0, 0])
+  frame fin_seat = place(origin: [0, 26, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

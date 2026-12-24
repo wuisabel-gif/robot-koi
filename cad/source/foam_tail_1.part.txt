@@ -1,0 +1,12 @@
+partdown 2
+part "Foam pad 1" {
+  material "Closed-cell EVA foam" (density: 0.00009 g/mm3)
+  color "#8fc7d8"
+  made by cut as "Cut with a knife"
+  // rough: layers of sheet, trimmed to the curve, then glued to the shell.
+  sketch section on xz(-24) { o = polygon([[14, -24], [23.26, -24.0], [27.28, -17.25], [29.67, -10.5], [30.83, -3.75], [30.89, 3.0], [29.86, 9.75], [27.61, 16.5], [23.81, 23.25], [17.45, 30.0], [14, 30]]) }
+  block = extrude(section, 32)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The mirrored block hangs on this one.
+  frame hub_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

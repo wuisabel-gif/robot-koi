@@ -1,0 +1,12 @@
+partdown 2
+part "Foam liner" {
+  material "Closed-cell EVA foam" (density: 0.00009 g/mm3)
+  color "#8fc7d8"
+  made by cut as "Cut with a knife"
+  // rough: two flat 4 mm layers, bent into the curve.
+  sketch section on xz(54) { o = polygon([[37.01, 2.8], [36.61, 6.52], [35.88, 10.24], [34.8, 13.96], [33.34, 17.68], [31.44, 21.4], [29.01, 25.12], [25.91, 28.84], [21.86, 32.56], [16.15, 36.28], [4.52, 40.0], [4.3, 40.0], [4.3, 33.9], [13.7, 30.9], [23.8, 21.9], [29.9, 10.7], [29.9, 2.8]]) }
+  block = extrude(section, 53)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The mirrored block hangs on this one.
+  frame hub_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

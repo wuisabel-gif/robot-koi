@@ -1,0 +1,15 @@
+partdown 2
+part "Screw" {
+  bought
+  designation "ISO 7380 M3 x {length}, A2 stainless"
+  material "304 stainless"
+  color "#b9bec4"
+  param length: length = 12 in 6..30 "Length"
+  sketch head_plan on xz { o = path([0, 0], line([2.85, 0]), arc([0, 1.65], radius: 3.4, way: ccw)) }
+  head = revolve(head_plan, axis: y)
+  sketch shank_plan on xy(0.2) { o = circle(d: 3) }
+  shank = extrude(shank_plan, length + 0.2, down: true)
+  sketch hex_plan on xy(4) { o = ngon(6, across: 2) }
+  hex_socket = cut(hex_plan, depth: 3.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

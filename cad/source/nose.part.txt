@@ -1,0 +1,33 @@
+partdown 2
+part "Nose" {
+  material "PETG"
+  color "#ef6a1f"
+  made by print(walls: 3, infill: 10)
+  param wall: length = 2.6 in 1.6..4 "Wall"
+  sketch rim on xz(130) { o = ellipse(75.8, 81.8) }
+  sketch cheek on xz(155) { o = ellipse(70, 74, center: [0, -1]) }
+  sketch brow on xz(182) { o = ellipse(53, 52, center: [0, -4]) }
+  skin_shape = loft([rim, cheek, brow], to: [0, -200, -7], arrive: [0, -1, 0])
+  // Slides over the front body's collar.
+  sketch sock on xz(139) { o = ellipse(69.6, 75.6) }
+  socket = cut(sock, depth: 20)
+  sketch i0 on xz(139) { o = ellipse(66.6, 71.6, center: [0, -0.5]) }
+  sketch i1 on xz(155) { o = ellipse(64.6, 68.6, center: [0, -1]) }
+  sketch i2 on xz(180) { o = ellipse(48.6, 47.8, center: [0, -4]) }
+  hollow = cut(loft: [i0, i1, i2], to: [0, -194.5, -7], arrive: [0, -1, 0])
+  sketch screw_plan on yz { o = circle(d: 3.4, center: [-134, 0]) }
+  screw_holes = cut(screw_plan)
+  sketch vent_plan on xy { o = circle(d: 3, center: [0, -146]) }
+  vent = cut(vent_plan)
+  // Mouth line.
+  sketch mouth_plan on yz { o = stroke([[-200, -15], [-197.3, -13]], width: 1.6) }
+  mouth = cut(mouth_plan, depth: 60, both: true)
+  frame eye_right = place(origin: [29.05, -170.03, 11.03], z: [0.843, -0.38, 0.38])
+  frame eye_left = place(origin: [-29.05, -170.03, 11.03], z: [-0.843, -0.38, 0.38])
+  sketch er on eye_right { o = circle(d: 4.4) }
+  eye_hole_right = cut(er, depth: 8)
+  sketch el on eye_left { o = circle(d: 4.4) }
+  eye_hole_left = cut(el, depth: 8)
+  frame print_bed = place(origin: [0, -130, 0], z: [0, 1, 0])
+  frame origin_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

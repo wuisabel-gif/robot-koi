@@ -1,0 +1,13 @@
+partdown 2
+part "Dorsal fin" {
+  material "PETG"
+  color "#f58f4a"
+  made by print(walls: 3, infill: 40)
+  param t: length = 2.4 in 1.2..3.5 "Thickness"
+  sketch side_view on yz { o = path([-98, 34.4], line([-52, 34.4]), line([-52, 47]), spline([[-44, 54], [-38, 60], [-50, 64], [-68, 68.5], [-84, 64.5], [-94, 55.5], [-98, 46]]), line([-98, 34.4])) }
+  fin = extrude(side_view, t, both: true)
+  sketch ray_plan on fin.right { o = repeat(stroke([[0, 49.5], [6, 60.5]], width: 1), at: [[-90, 0], [-82, 0], [-74, 0], [-66, 0], [-58, 0]]) }
+  rays = cut(ray_plan, depth: 0.5)
+  frame origin_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(fin.left, at: [0, 0])
+}

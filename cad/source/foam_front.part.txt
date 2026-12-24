@@ -1,0 +1,12 @@
+partdown 2
+part "Front foam block" {
+  material "XPS foam" (density: 0.000035 g/mm3)
+  color "#8fc7d8"
+  made by cut as "Cut with a knife"
+  // rough: shave its underside in the sink until the fish only just floats.
+  sketch section on xz(52) { o = polygon([[2.6, 16.2], [2.6, 29.4], [4.3, 29.4], [4.3, 33.5], [13.5, 30.5], [23.5, 21.5], [29.5, 10.5], [29.5, 2.8], [16.2, 2.8], [14.6, 7.2], [11.6, 11.6], [7.6, 14.4]]) }
+  block = extrude(section, 98)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The mirrored block hangs on this one.
+  frame hub_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

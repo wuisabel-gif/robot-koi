@@ -1,0 +1,10 @@
+partdown 2
+part "Battery pack" {
+  bought
+  designation "4.8 V NiMH pack, 4 x AAA in a 2 x 2 block, about 800 mAh, with a 3 A fuse in its lead"
+  color "#3f7d4e"
+  mass 50 g
+  sketch cells on xz(97) { o = repeat(circle(d: 10.6), at: [[-5.2, -5.2], [5.2, -5.2], [-5.2, 5.2], [5.2, 5.2]]) + rect(8, 8) }
+  pack = extrude(cells, 45)
+  frame origin_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

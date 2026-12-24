@@ -1,0 +1,12 @@
+partdown 2
+part "Ballast bolt" {
+  bought
+  designation "ISO 4017 M8 x 100 hex bolt, A2 stainless"
+  color "#a9b0b7"
+  mass 40 g
+  sketch head_plan on xy { o = ngon(6, across: 13) }
+  head = extrude(head_plan, 5.3)
+  sketch shank_plan on xy(0.2) { o = circle(d: 8) }
+  shank = extrude(shank_plan, 100.2, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Electronics tube" {
+  bought
+  designation "50 mL screw-cap centrifuge tube, polypropylene, 30 x 115 mm"
+  material "Polypropylene" (density: 0.000905 g/mm3)
+  color "#bcd9e6"
+  sketch half on yz { o = polygon([[-50, 0], [-50, 4], [-64, 15], [-154, 15], [-154, 13.9], [-65, 13.9], [-52, 3.5], [-52, 0]]) }
+  shell_body = revolve(half, axis: x)
+  sketch cap_half on yz { o = polygon([[-153, 15], [-153, 17.5], [-166, 17.5], [-166, 0], [-164.5, 0], [-164.5, 15]]) }
+  cap = revolve(cap_half, axis: x)
+  sketch wires_plan on xz(163) { o = circle(d: 12.7) }
+  wire_hole = cut(wires_plan)
+  frame origin_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

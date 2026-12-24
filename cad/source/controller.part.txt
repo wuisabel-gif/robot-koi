@@ -1,0 +1,12 @@
+partdown 2
+part "Controller" {
+  bought
+  designation "Seeed Studio XIAO RP2040 microcontroller, 21 x 17.8 mm"
+  color "#1f5f8b"
+  mass 3 g
+  sketch board_plan on xy { o = rect(17.8, 21, center: [0, -81], corner: 1) }
+  board = extrude(board_plan, 1.6)
+  sketch chip_plan on xy(1.5) { o = rect(9, 7.4, center: [0, -89]) + rect(7, 7, center: [0, -79]) }
+  chips = extrude(chip_plan, 2.6)
+  frame origin_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

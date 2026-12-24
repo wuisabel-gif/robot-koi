@@ -1,0 +1,836 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "3.148",
+ "physics": 7,
+ "result": "simulated",
+ "about": "Let the koi swim off under its own tail beats",
+ "place": {
+  "sky": "underwater",
+  "scatter": [
+   {
+    "model": [
+     "seaweed",
+     "stone"
+    ],
+    "count": 60,
+    "beyond": 1100,
+    "within": 4500
+   }
+  ]
+ },
+ "floor": {
+  "z": -300,
+  "material": "pebbles"
+ },
+ "water": {
+  "box": [
+   9000,
+   9000,
+   900
+  ],
+  "at": [
+   0,
+   0,
+   150
+  ]
+ },
+ "design": {
+  "at": [
+   0,
+   0,
+   0
+  ]
+ },
+ "joints": {
+  "bend_1": {
+   "sound": "motor"
+  },
+  "bend_2": {
+   "sound": "motor"
+  },
+  "bend_3": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "seaweed0": {
+   "model": "seaweed",
+   "at": [
+    -420,
+    120,
+    -300
+   ],
+   "fixed": true,
+   "ghost": true
+  },
+  "stone1": {
+   "model": "stone",
+   "at": [
+    -230,
+    -60,
+    -300
+   ],
+   "fixed": true,
+   "ghost": true
+  },
+  "seaweed2": {
+   "model": "seaweed",
+   "at": [
+    -520,
+    -420,
+    -300
+   ],
+   "fixed": true,
+   "ghost": true
+  },
+  "stone3": {
+   "model": "stone",
+   "at": [
+    -300,
+    -330,
+    -300
+   ],
+   "fixed": true,
+   "ghost": true
+  },
+  "seaweed4": {
+   "model": "seaweed",
+   "at": [
+    -400,
+    -800,
+    -300
+   ],
+   "fixed": true,
+   "ghost": true
+  },
+  "stone5": {
+   "model": "stone",
+   "at": [
+    -260,
+    -1010,
+    -300
+   ],
+   "fixed": true,
+   "ghost": true
+  },
+  "seaweed6": {
+   "model": "seaweed",
+   "at": [
+    -560,
+    -1180,
+    -300
+   ],
+   "fixed": true,
+   "ghost": true
+  },
+  "seaweed7": {
+   "model": "seaweed",
+   "at": [
+    -750,
+    300,
+    -300
+   ],
+   "fixed": true,
+   "ghost": true
+  },
+  "fern8": {
+   "model": "fern",
+   "at": [
+    -800,
+    -600,
+    -300
+   ],
+   "fixed": true,
+   "ghost": true
+  },
+  "air": {
+   "on": "body",
+   "at": [
+    0,
+    -120.4,
+    0
+   ],
+   "material": "foam",
+   "grams": "0.1 g",
+   "color": "#e9eef0",
+   "shapes": [
+    {
+     "box": [
+      24,
+      80,
+      25.5
+     ]
+    }
+   ]
+  },
+  "wiring": {
+   "on": "body",
+   "at": [
+    0,
+    -60,
+    0
+   ],
+   "material": "plastic",
+   "grams": "12 g",
+   "color": "#3a3d42",
+   "shapes": [
+    {
+     "box": [
+      10,
+      30,
+      10
+     ]
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   55,
+   8
+  ],
+  "at": [
+   "body",
+   0,
+   60,
+   0
+  ],
+  "span": 640
+ },
+ "scenes": [
+  {
+   "title": "Pond swim",
+   "seconds": 9.5,
+   "expect": [
+    "design stays upright",
+    "travel of body over 200 mm"
+   ],
+   "inputs": [
+    "75 mm <= body.xsize <= 95 mm",
+    "360 mm <= all.ysize <= 410 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Tail swing",
+     "id": "swing",
+     "range": [
+      5,
+      20
+     ],
+     "value": 18,
+     "step": 1,
+     "shownAs": "angle (deg)",
+     "on": "tail_1"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Distance",
+     "travel": "body"
+    },
+    {
+     "name": "Speed",
+     "speed": "body"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0.4,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing",
+     "button": "Swim"
+    },
+    {
+     "t": 0.49,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 0.58,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 0.65,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 0.74,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 0.83,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 0.9,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 0.99,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 1.08,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 1.15,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 1.24,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 1.33,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 1.4,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 1.49,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 1.58,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 1.65,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 1.74,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 1.83,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 1.9,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 1.99,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 2.08,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 2.15,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 2.24,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 2.33,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 2.4,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 2.49,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 2.58,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 2.65,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 2.74,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 2.83,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 2.9,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 2.99,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 3.08,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 3.15,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 3.24,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 3.33,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 3.4,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 3.49,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 3.58,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 3.65,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 3.74,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 3.83,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 3.9,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 3.99,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 4.08,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 4.15,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 4.24,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 4.33,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 4.4,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 4.49,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 4.58,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 4.65,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 4.74,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 4.83,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 4.9,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 4.99,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 5.08,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 5.15,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 5.24,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 5.33,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 5.4,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 5.49,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 5.58,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 5.65,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 5.74,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 5.83,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 5.9,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 5.99,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 6.08,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 6.15,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 6.24,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 6.33,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 6.4,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 6.49,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 6.58,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 6.65,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 6.74,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 6.83,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 6.9,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 6.99,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 7.08,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 7.15,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 7.24,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 7.33,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 7.4,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 7.49,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 7.58,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 7.65,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 7.74,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 7.83,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 7.9,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "0.8 * swing"
+    },
+    {
+     "t": 7.99,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "0.9 * swing"
+    },
+    {
+     "t": 8.08,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "1 * swing"
+    },
+    {
+     "t": 8.15,
+     "for": 0.25,
+     "drive": "bend_1",
+     "to": "-0.8 * swing"
+    },
+    {
+     "t": 8.24,
+     "for": 0.25,
+     "drive": "bend_2",
+     "to": "-0.9 * swing"
+    },
+    {
+     "t": 8.33,
+     "for": 0.25,
+     "drive": "bend_3",
+     "to": "-1 * swing"
+    },
+    {
+     "t": 8.71,
+     "for": 0.5,
+     "drive": "bend_1",
+     "to": 0
+    },
+    {
+     "t": 8.71,
+     "for": 0.5,
+     "drive": "bend_2",
+     "to": 0
+    },
+    {
+     "t": 8.71,
+     "for": 0.5,
+     "drive": "bend_3",
+     "to": 0
+    }
+   ]
+  }
+ ]
+}

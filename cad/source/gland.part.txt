@@ -1,0 +1,17 @@
+partdown 2
+part "Cable gland" {
+  bought
+  designation "PG7 nylon cable gland, IP68, for 3 to 6.5 mm round cable, with rubber washer and lock nut"
+  material "Nylon" (density: 0.00114 g/mm3)
+  color "#3a3d42"
+  // rough: typical PG7 shape. Its head is inside the tube, its nut outside the cap.
+  sketch bore_part on xz(172) { o = circle(d: 12.5) - circle(d: 5.5) }
+  threaded_end = extrude(bore_part, 9, down: true)
+  sketch hex_plan on xz(164.5) { o = ngon(6, across: 17) - circle(d: 5.5) }
+  hex_head = extrude(hex_plan, 7, down: true)
+  sketch dome_plan on xz(158) { o = circle(d: 15.5) - circle(d: 5.5) }
+  clamp_nut = extrude(dome_plan, 13.5, down: true)
+  sketch nut_plan on xz(166) { o = ngon(6, across: 17) - circle(d: 12) }
+  lock_nut = extrude(nut_plan, 5)
+  frame origin_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

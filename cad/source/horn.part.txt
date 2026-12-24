@@ -1,0 +1,10 @@
+partdown 2
+part "Round servo horn" {
+  bought
+  designation ""
+  material "Nylon" (density: 0.00114 g/mm3)
+  color "#e8e8e4"
+  sketch plan on xy(21.7) { o = circle(d: 21) - circle(d: 5.9) - repeat(circle(d: 1.6), at: [[-7, 0], [7, 0]]) }
+  disc = extrude(plan, 1.9)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Side fin" {
+  material "PETG"
+  color "#f58f4a"
+  made by print(walls: 3, infill: 40)
+  // Blade lies flat on the bed. The upright tab bolts to the body.
+  param t: length = 2 in 1.2..3 "Blade thickness"
+  sketch blade_plan on xy(-9) { o = path([0, -9], spline([[24, -13], [48, -4], [60, 14], [56, 34], [44, 44], [30, 38], [16, 22], [8, 11], [0, 9]]), line([0, -9])) }
+  blade = extrude(blade_plan, t)
+  sketch tab_plan on yz { o = path([-9, -9], line([9, -9]), line([9, 0]), arc([-9, 0], radius: 9, way: ccw)) }
+  tab = extrude(tab_plan, 4)
+  // Fine rays.
+  sketch ray_plan on xy(-9 + t) { o = stroke([[12, -5], [50, 2]], width: 1) + stroke([[12, 0], [53, 16]], width: 1) + stroke([[12, 5], [49, 30]], width: 1) + stroke([[13, 10], [40, 36]], width: 1) }
+  rays = cut(ray_plan, depth: 0.5)
+  sketch hole_plan on yz { o = circle(d: 3.4) }
+  bolt_hole = cut(hole_plan)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(blade.bottom, at: [0, 0])
+}

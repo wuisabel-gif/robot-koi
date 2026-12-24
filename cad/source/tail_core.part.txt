@@ -1,0 +1,25 @@
+partdown 2
+part "Hollow of a tail piece" {
+  material "PETG"
+  param a: length = 35 in 20..45
+  param b: length = 40 in 28..50
+  param back: length = 26 in 10..60
+  param back_a: length = 30 in 5..45
+  param back_b: length = 35 in 10..50
+  param wall: length = 1.8 in 1.2..4
+  param low_w: length = 18 in 14..44 "Width of the lower boss"
+  param low_l: length = 9 in 9..20 "Length of the lower boss"
+  // Servo shafts and horns must slide in under this. Measure yours from the servo base, and subtract 13.5 mm.
+  param horn_top: length = 23.7 in 22..27 "Underside of the horn boss, above the servo shaft"
+  sketch dome_half on xz { half = ellipse(2 * (a - wall), 2 * (b - wall)) & rect(a, 2 * b, center: [a / 2, 0]) }
+  dome = revolve(dome_half, axis: y)
+  sketch s0 on xz { o = ellipse(2 * (a - 2.6), 2 * (b - 2.6)) }
+  sketch s1 on xz(-back) { o = ellipse(2 * back_a, 2 * back_b) }
+  room = loft([s0, s1])
+  tidy = cut(below: xz(-back))
+  // Bosses for the servo horn above and the pivot pin below, sloped so they print without supports.
+  sketch upper on yz { o = polygon([[-9, horn_top], [10.5, horn_top], [40.5, horn_top + 30], [-9, horn_top + 30]]) }
+  upper_boss = cut(upper, depth: 21, both: true)
+  sketch lower on yz { o = polygon([[-8, -24.5], [low_l, -24.5], [low_l + 30, -54.5], [-8, -54.5]]) }
+  lower_boss = cut(lower, depth: low_w, both: true)
+}

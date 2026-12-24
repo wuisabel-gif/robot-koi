@@ -1,0 +1,75 @@
+partdown 2
+part "Tail piece 2" {
+  material "PETG"
+  color "#f1ece0"
+  made by print(walls: 3, infill: 10)
+
+  param a: length = 29 in 24..45 "Half width at its joint"
+  param b: length = 35 in 34..50 "Half height at its joint"
+  param len: length = 53 in 50..80 "Distance to the next joint"
+  param a2: length = 23 in 22..40 "Half width at the next joint"
+  param b2: length = 33 in 32..45 "Half height at the next joint"
+  param lip: length = 17 in 13..24 "Where the front dome is cut open"
+  param gap: length = 1.1 in 0.6..2 "Gap between the overlapping shells"
+  param horn_r: length = 7 in 4..9 "Servo horn screws from the center"
+  let ye = len - 0.35 * a2
+  let ea = 0.937 * (a2 + gap) + 1.8
+  let eb = 0.937 * (b2 + gap) + 1.8
+  let ha = formula(y, is: a + (ea - a) * y / ye)
+  let hb = formula(y, is: b + (eb - b) * y / ye)
+  let oval = formula(y, d, is: ellipse(2 * (ha(y) + d), 2 * (hb(y) + d)))
+  let r1 = ye / 3
+  let r2 = ye * 2 / 3
+
+  // The round front turns inside the skirt of the piece ahead.
+  sketch dome_half on xz { half = ellipse(2 * a, 2 * b) & rect(a + 5, 2 * b + 10, center: [(a + 5) / 2, 0]) }
+  dome = revolve(dome_half, axis: y)
+  // Flared rings overlap like scales.
+  sketch s0 on xz { o = oval(0, 0) }
+  sketch s1 on xz(-(r1 - 2.2)) { o = oval(r1, 0.9) }
+  ring_1 = loft([s0, s1])
+  sketch s1b on xz(-r1) { o = oval(r1, -0.9) }
+  ring_1_edge = loft([s1, s1b])
+  sketch s2 on xz(-(r2 - 2.2)) { o = oval(r2, 0.9) }
+  ring_2 = loft([s1b, s2])
+  sketch s2b on xz(-r2) { o = oval(r2, -0.9) }
+  ring_2_edge = loft([s2, s2b])
+  sketch s3 on xz(-ye) { o = oval(ye, 0.2) }
+  ring_3 = loft([s2b, s3])
+
+  // The hollow in front leaves the two joint bosses standing.
+  use core = part("tail_core.part", a: a, b: b, back: len - 34, back_a: ha(len - 34) - 2.7, back_b: hb(len - 34) - 2.7)
+  hollow = cut(import: core)
+  // Behind the bulkhead, room for the next dome to swing.
+  sketch h0 on xz(-(len - 30)) { o = oval(len - 30, -2.7) }
+  sketch h1 on xz(-(len - 0.52 * a2)) { o = oval(len - 0.52 * a2, -2.7) }
+  hollow_back = cut(loft: [h0, h1])
+  sketch next_section on xz(-len) { half = ellipse(2 * (a2 + gap), 2 * (b2 + gap)) & rect(a2 + 9, 2 * b2 + 20, center: [(a2 + 9) / 2, 0]) }
+  next_room = cut(next_section, axis: y)
+  // Opening for the servo and its bracket to swing in.
+  open_front = cut(above: xz(lip))
+  sketch slot_plan on xz(lip + 1) { o = rect(32, 50) }
+  slot_front = cut(slot_plan, depth: lip + 1 - 8.2)
+  // Bracket screws, and a window for the wires.
+  sketch bulk on xz(-(len - 40)) {
+    screws = repeat(circle(d: 3.4), at: mirrored([[11, -12]], across: y)) + repeat(circle(d: 3.4), at: mirrored([[11, 0]], across: y))
+    window = rect(26, 11, center: [0, 15.8], corner: 3)
+    lead = rect(10, 7, center: [0, -16], corner: 2)
+  }
+  bulkhead_holes = cut(bulk, depth: 12)
+  // Way in from the top for the servo horn's screws.
+  sketch horn_center on xy(60) { o = circle(d: 8) }
+  horn_center_hole = cut(horn_center, depth: 40)
+  sketch horn_screw on xy(60) { o = repeat(circle(d: 2.4), at: [[-horn_r, 0], [horn_r, 0]]) }
+  horn_screw_holes = cut(horn_screw, depth: 40)
+  sketch horn_head on xy(60) { o = repeat(circle(d: 4.8), at: [[-horn_r, 0], [horn_r, 0]]) }
+  horn_head_holes = cut(horn_head, depth: 32)
+  // The lower pivot pin turns in this hole.
+  sketch pin_plan on xy(-23.5) { o = circle(d: 8.4) }
+  pin_hole = cut(pin_plan, depth: 40)
+  sketch pin_head on xy(-29.3) { o = circle(d: 13) }
+  pin_head_hole = cut(pin_head, depth: 40)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, len, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, ye, 0], z: [0, 1, 0])
+}

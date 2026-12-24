@@ -1,0 +1,10 @@
+partdown 2
+part "Nylon nut" {
+  bought
+  designation "M3 nylon hex nut"
+  material "Nylon" (density: 0.00114 g/mm3)
+  color "#e8e6df"
+  sketch plan on xy { o = ngon(6, across: 5.5) - circle(d: 3.05) }
+  nut = extrude(plan, 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

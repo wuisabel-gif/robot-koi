@@ -1,0 +1,10 @@
+partdown 2
+part "Trim nut" {
+  bought
+  designation "ISO 4032 M8 hex nut, A2 stainless"
+  color "#a9b0b7"
+  mass 5 g
+  sketch plan on xy { o = ngon(6, across: 13) - circle(d: 8.05) }
+  nut = extrude(plan, 6.8, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
