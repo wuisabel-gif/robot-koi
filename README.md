@@ -2,9 +2,19 @@
 
 A 3D-printed koi, about 40 cm long, designed to swim by itself. Three waterproof servos bend the tail, and a small microcontroller sits inside in a sealed tube. There is no remote.
 
+![Animation of the robot koi swimming underwater](docs/robot-koi-swimming.gif)
+
+## Video
+
+[![Watch the robot koi video on YouTube](https://i.ytimg.com/vi/Jzb5hiUFvkE/maxresdefault.jpg)](https://youtu.be/Jzb5hiUFvkE)
+
+**[Watch on YouTube](https://youtu.be/Jzb5hiUFvkE)**: the CAD, 3D printing, electronics, code and assembly.
+
+## On the workbench
+
 ![Render of the robot koi on a workbench](docs/robot-koi.jpg)
 
-*This picture is a 3D render of the CAD, not a photo.*
+*The pictures here are 3D renders of the CAD, not photos.*
 
 ## Status
 
