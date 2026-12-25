@@ -10,16 +10,6 @@ A 3D-printed koi, about 40 cm long, designed to swim by itself. Three waterproof
 
 **[Watch on YouTube](https://youtu.be/Jzb5hiUFvkE)**: the CAD, 3D printing, electronics, code and assembly.
 
-## On the workbench
-
-![Render of the robot koi on a workbench](docs/robot-koi.jpg)
-
-*The pictures here are 3D renders of the CAD, not photos.*
-
-## Status
-
-**Designed, not built yet.** The fit, balance and swimming were only checked on a computer. The code passes its test on a computer, but it has not been compiled for the board or run on real hardware. Expect to adjust things.
-
 ## What's here
 
 | Folder | Contents |
